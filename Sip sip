@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For Stephania ✨</title>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600&family=Playfair+Display:italic,wght@0,400;0,700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            background-color: #fdf2f2; /* Soft champagne/blush */
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            overflow: hidden;
+            font-family: 'Playfair Display', serif;
+            color: #4a3737;
+        }
+
+        .card {
+            background: white;
+            padding: 3rem;
+            border-radius: 30px;
+            box-shadow: 0 15px 35px rgba(216, 27, 96, 0.1);
+            text-align: center;
+            max-width: 450px;
+            width: 90%;
+            border: 2px solid #fce4ec;
+            position: relative;
+            animation: fadeIn 1.5s ease-out;
+        }
+
+        h1 {
+            font-family: 'Dancing Script', cursive;
+            font-size: 3.8rem;
+            margin-bottom: 10px;
+            color: #c2185b;
+        }
+
+        .subtitle {
+            font-size: 1.4rem;
+            font-style: italic;
+            margin-bottom: 20px;
+            color: #880e4f;
+        }
+
+        p {
+            font-size: 1.1rem;
+            line-height: 1.6;
+            margin-bottom: 30px;
+        }
+
+        .button-group {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 20px;
+            min-height: 60px;
+        }
+
+        button {
+            padding: 15px 35px;
+            font-size: 1.1rem;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-family: 'Playfair Display', serif;
+            font-weight: bold;
+        }
+
+        .yes-btn {
+            background-color: #c2185b;
+            color: white;
+            box-shadow: 0 4px 15px rgba(194, 24, 91, 0.3);
+        }
+
+        .yes-btn:hover {
+            background-color: #ad1457;
+            transform: scale(1.1) rotate(-2deg);
+        }
+
+        #no-btn {
+            background-color: #fce4ec;
+            color: #ad1457;
+            position: relative;
+            z-index: 10;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: scale(0.9); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        .success-content {
+            display: none;
+            animation: fadeIn 0.8s ease-in;
+        }
+
+        .emoji {
+            font-size: 3rem;
+            display: block;
+            margin-bottom: 15px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="card" id="mainCard">
+    <div id="ask">
+        <h1>Stephania,</h1>
+        <div class="subtitle">I have a question...</div>
+        <p>I can't imagine standing at the altar without my best friend by my side. Will you be my bridesmaid?</p>
+        
+        <div class="button-group">
+            <button class="yes-btn" onclick="sayYes()">SIP SIP! 🥂</button>
+            <button id="no-btn" onmouseover="moveButton()">No</button>
+        </div>
+    </div>
+
+    <div id="celebration" class="success-content">
+        <span class="emoji">💍🥂✨</span>
+        <h1>It's a Match!</h1>
+        <p>Pop the bubbly! I'm so happy to have you on this journey with me, Stephania. Get ready for the best wedding season ever!</p>
+    </div>
+</div>
+
+<script>
+    function sayYes() {
+        document.getElementById('ask').style.display = 'none';
+        document.getElementById('celebration').style.display = 'block';
+        document.getElementById('mainCard').style.borderColor = '#ffd700'; // Gold border for celebration
+    }
+
+    function moveButton() {
+        const btn = document.getElementById('no-btn');
+        // Keep the button within the visible screen area
+        const x = Math.random() * (window.innerWidth - btn.offsetWidth - 50);
+        const y = Math.random() * (window.innerHeight - btn.offsetHeight - 50);
+        
+        btn.style.position = 'fixed';
+        btn.style.left = x + 'px';
+        btn.style.top = y + 'px';
+    }
+</script>
+
+</body>
+</html>
